@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_order_items
+    description: "Order items cleaned from raw.order_items."
+    columns:
+      - name: order_item_id
+        description: "Unique identifier for the order item."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Identifier for the parent order."
+        data_tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: product_id
+        description: "Identifier for the purchased product."
+        data_tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+      - name: quantity
+        description: "Quantity of the product purchased."
+      - name: unit_price
+        description: "Price per unit at the time of purchase."
+      - name: discount_amount
+        description: "Discount applied to the order item."
+      - name: total_price
+        description: "Final price for the order item."

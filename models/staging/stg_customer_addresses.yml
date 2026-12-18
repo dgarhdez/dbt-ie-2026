@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_customer_addresses
+    description: "Customer addresses cleaned from raw.customer_addresses."
+    columns:
+      - name: address_id
+        description: "Unique identifier for the address."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Identifier for the customer who owns the address."
+        data_tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: address_type
+        description: "Purpose of the address, such as shipping or billing."
+      - name: street_address
+        description: "Street address."
+      - name: city
+        description: "City of the address."
+      - name: state
+        description: "State or region of the address."
+      - name: postal_code
+        description: "Postal code of the address."
+      - name: country
+        description: "Country of the address."
+      - name: is_default
+        description: "Whether this is the customer's default address."

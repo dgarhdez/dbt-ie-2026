@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: "Products cleaned from raw.products."
+    columns:
+      - name: product_id
+        description: "Unique identifier for the product."
+        data_tests:
+          - unique
+          - not_null
+      - name: category_id
+        description: "Identifier for the product category."
+        data_tests:
+          - relationships:
+              to: ref('stg_categories')
+              field: category_id
+      - name: supplier_id
+        description: "Identifier for the product supplier."
+        data_tests:
+          - relationships:
+              to: ref('stg_suppliers')
+              field: supplier_id
+      - name: product_name
+        description: "Name of the product."
+      - name: price
+        description: "Current selling price."
+      - name: cost
+        description: "Cost to acquire or produce the product."
+      - name: weight_kg
+        description: "Product weight in kilograms."
+      - name: dimensions_cm
+        description: "Product dimensions in centimeters."
+      - name: description
+        description: "Description of the product."
+      - name: sku
+        description: "Stock keeping unit."
+      - name: barcode
+        description: "Product barcode."
+      - name: product_status
+        description: "Current product status."
+      - name: created_on
+        description: "Date when the product was created."
+      - name: is_featured
+        description: "Whether the product is featured."

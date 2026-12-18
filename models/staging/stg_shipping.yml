@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_shipping
+    description: "Shipping details cleaned from raw.shipping."
+    columns:
+      - name: order_id
+        description: "Identifier for the associated order."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: carrier
+        description: "Shipping carrier."
+      - name: tracking_number
+        description: "Carrier tracking number."
+      - name: shipping_method
+        description: "Shipping method selected."
+      - name: shipping_cost
+        description: "Cost of shipping."
+      - name: shipped_at
+        description: "Timestamp when the order was shipped."
+      - name: estimated_delivery_at
+        description: "Estimated delivery timestamp."
+      - name: delivered_at
+        description: "Actual delivery timestamp."
+      - name: shipping_status
+        description: "Current shipping status."
+      - name: weight_kg
+        description: "Shipment weight in kilograms."

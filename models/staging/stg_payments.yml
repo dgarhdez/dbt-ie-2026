@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_payments
+    description: "Payment transactions cleaned from raw.payments."
+    columns:
+      - name: payment_id
+        description: "Unique identifier for the payment."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Identifier for the associated order."
+        data_tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: customer_id
+        description: "Identifier for the associated customer."
+        data_tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: paid_at
+        description: "Timestamp when the payment occurred."
+      - name: payment_method
+        description: "Method used to make the payment."
+      - name: amount
+        description: "Payment amount."
+      - name: currency
+        description: "Currency used for the payment."
+      - name: payment_status
+        description: "Current payment status."
+      - name: transaction_id
+        description: "Payment processor transaction identifier."
+      - name: card_last_four
+        description: "Last four digits of the payment card."

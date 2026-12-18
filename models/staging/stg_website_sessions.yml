@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_website_sessions
+    description: "Website sessions cleaned from raw.website_sessions."
+    columns:
+      - name: session_id
+        description: "Unique identifier for the website session."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Identifier for the customer associated with the session."
+        data_tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: session_on
+        description: "Date when the session occurred."
+      - name: device_type
+        description: "Device type used for the session."
+      - name: browser
+        description: "Browser used for the session."
+      - name: source_channel
+        description: "Marketing source channel for the session."
+      - name: landing_page
+        description: "First page visited in the session."
+      - name: page_views
+        description: "Number of pages viewed during the session."
+      - name: session_duration_seconds
+        description: "Session duration in seconds."
+      - name: is_bounce
+        description: "Whether the session was a bounce."
+      - name: converted
+        description: "Whether the session resulted in a conversion."
+      - name: ip_address
+        description: "IP address used for the session."

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_reviews
+    description: "Product reviews cleaned from raw.reviews."
+    columns:
+      - name: review_id
+        description: "Unique identifier for the review."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Identifier for the reviewing customer."
+        data_tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: product_id
+        description: "Identifier for the reviewed product."
+        data_tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+      - name: order_id
+        description: "Identifier for the associated order."
+        data_tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: rating
+        description: "Numeric product rating."
+      - name: review_title
+        description: "Title of the review."
+      - name: review_text
+        description: "Full text of the review."
+      - name: reviewed_on
+        description: "Date when the review was submitted."
+      - name: is_verified_purchase
+        description: "Whether the review is for a verified purchase."
+      - name: helpful_votes
+        description: "Number of helpful votes received."

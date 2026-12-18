@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_suppliers
+    description: "Suppliers cleaned from raw.suppliers."
+    columns:
+      - name: supplier_id
+        description: "Unique identifier for the supplier."
+        data_tests:
+          - unique
+          - not_null
+      - name: supplier_name
+        description: "Name of the supplier."
+      - name: contact_email
+        description: "Supplier contact email address."
+      - name: contact_phone
+        description: "Supplier contact phone number."
+      - name: country
+        description: "Country where the supplier is located."
+      - name: city
+        description: "City where the supplier is located."
+      - name: rating
+        description: "Supplier performance rating."
+      - name: lead_time_days
+        description: "Expected lead time in days."
+      - name: is_active
+        description: "Whether the supplier is active."
+      - name: contract_started_on
+        description: "Date when the supplier contract started."

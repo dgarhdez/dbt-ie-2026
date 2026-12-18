@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "One row per customer, cleaned from raw.customers."
+    columns:
+      - name: customer_id
+        description: "Unique identifier for the customer."
+        data_tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: "Customer's first name."
+      - name: last_name
+        description: "Customer's last name."
+      - name: email
+        description: "Customer's email address."
+        data_tests:
+          - unique
+      - name: phone
+        description: "Customer's phone number."
+      - name: age
+        description: "Customer's age."
+      - name: gender
+        description: "Customer's gender."
+      - name: country
+        description: "Customer's country."
+      - name: state
+        description: "Customer's state or region."
+      - name: city
+        description: "Customer's city."
+      - name: registered_on
+        description: "Date on which the customer registered."
+      - name: customer_segment
+        description: "Customer segment assigned by the source."
+        data_tests:
+          - accepted_values:
+              values:
+                - Bronze
+                - Silver
+                - Gold
+                - Platinum
+      - name: is_active
+        description: "Whether the customer is active."

@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_returns
+    description: "Product returns cleaned from raw.returns."
+    columns:
+      - name: return_id
+        description: "Unique identifier for the return."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Identifier for the associated order."
+        data_tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: order_item_id
+        description: "Identifier for the associated order item."
+        data_tests:
+          - relationships:
+              to: ref('stg_order_items')
+              field: order_item_id
+      - name: product_id
+        description: "Identifier for the returned product."
+        data_tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+      - name: customer_id
+        description: "Identifier for the customer who requested the return."
+        data_tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: returned_on
+        description: "Date when the return was requested."
+      - name: return_reason
+        description: "Reason provided for the return."
+      - name: return_quantity
+        description: "Quantity of units returned."
+      - name: refund_amount
+        description: "Refund amount for the return."
+      - name: return_status
+        description: "Current return status."
+      - name: processing_fee
+        description: "Fee charged to process the return."
